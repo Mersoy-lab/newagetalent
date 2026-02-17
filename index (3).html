@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Age Talent — AI Age Talent Development | newagetalent.org</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Clash+Display:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --void:#070709;
+  --dark:#0E0E14;
+  --card:#13131C;
+  --lift:#1A1A26;
+  --lime:#C8FF00;
+  --lime-glow:rgba(200,255,0,.15);
+  --lime-border:rgba(200,255,0,.25);
+  --coral:#FF4D4D;
+  --sky:#38BDF8;
+  --gold:#FFC53D;
+  --white:#FFFFFF;
+  --off:#F5F4EF;
+  --muted:rgba(255,255,255,.38);
+  --softer:rgba(255,255,255,.6);
+  --border:rgba(255,255,255,.07);
+  --border2:rgba(255,255,255,.12);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--off);color:var(--void);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;object-fit:cover}
+
+/* ━━━━ LOGO SVG ━━━━
+   Diamond lattice with 4-point star centre, "NEW AGE" small upper,
+   "TALENT" big lower in lime, tagline in gold dot-separated */
+
+/* ━━━━ NAV ━━━━ */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:64px;background:rgba(7,7,9,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.nav-i{max-width:1280px;margin:0 auto;padding:0 5%;height:100%;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.nl-icon{flex-shrink:0}
+.nl-words{display:flex;flex-direction:column;gap:1px}
+.nl-top{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:5px;color:#fff;text-transform:uppercase;line-height:1}
+.nl-top .ai-w{color:var(--lime)}
+.nl-btm{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:900;letter-spacing:3px;color:var(--lime);text-transform:uppercase;line-height:1}
+.nl-sub{font-family:'Inter',sans-serif;font-size:7.5px;font-weight:500;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-top:1px}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.8rem;font-weight:500;letter-spacing:.3px;transition:color .2s}
+.nav-links a:hover{color:var(--lime)}
+.nav-cta{background:var(--lime)!important;color:var(--void)!important;padding:.38rem 1.1rem;border-radius:4px;font-weight:700!important;letter-spacing:.5px!important;font-size:.78rem!important}
+.nav-cta:hover{background:#aadd00!important}
+
+/* ━━━━ HERO ━━━━ */
+.hero{min-height:100vh;background:var(--void);display:flex;align-items:center;padding:80px 5% 70px;position:relative;overflow:hidden}
+.hero-scanlines{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(255,255,255,.012) 3px,rgba(255,255,255,.012) 4px);pointer-events:none}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:80px 80px;pointer-events:none}
+.hero-blob1{position:absolute;top:-20%;right:-10%;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(200,255,0,.11) 0%,transparent 60%);pointer-events:none}
+.hero-blob2{position:absolute;bottom:-20%;left:-5%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(255,77,77,.08) 0%,transparent 65%);pointer-events:none}
+
+.hero-inner{position:relative;z-index:1;max-width:1280px;margin:0 auto;width:100%;display:grid;grid-template-columns:1.15fr .85fr;gap:80px;align-items:center}
+
+/* Hero left */
+.h-tag{display:inline-flex;align-items:center;gap:8px;background:var(--lime-glow);border:1px solid var(--lime-border);color:var(--lime);font-size:.68rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:5px 14px;border-radius:2px;margin-bottom:1.8rem}
+.h-tag-dot{width:5px;height:5px;border-radius:50%;background:var(--lime);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+.hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(4rem,7vw,7rem);color:var(--white);line-height:.95;letter-spacing:-1px;margin-bottom:1.5rem;text-transform:uppercase}
+.hero h1 .lime{color:var(--lime)}
+.hero h1 .stroke{-webkit-text-stroke:1.5px var(--white);color:transparent}
+.hero h1 .stroke-lime{-webkit-text-stroke:1.5px var(--lime);color:transparent}
+
+.hero-desc{color:var(--softer);font-size:1.05rem;line-height:1.9;max-width:490px;margin-bottom:2.5rem}
+.hero-desc strong{color:var(--white)}
+
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.85rem 2rem;border-radius:4px;font-weight:600;font-size:.9rem;text-decoration:none;transition:all .22s;cursor:pointer;border:none;font-family:'Inter',sans-serif}
+.btn-lime{background:var(--lime);color:var(--void);font-weight:700;box-shadow:0 0 32px rgba(200,255,0,.3)}
+.btn-lime:hover{background:#b8ee00;transform:translateY(-2px);box-shadow:0 0 48px rgba(200,255,0,.45)}
+.btn-ghost{background:transparent;color:var(--white);border:1.5px solid var(--border2)}
+.btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+.btn-dark{background:var(--card);color:var(--white);border:1px solid var(--border2)}
+.btn-dark:hover{border-color:var(--lime);transform:translateY(-2px)}
+
+/* Hero right stat cards */
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.hstat{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.8rem 1.3rem;text-align:center;transition:all .3s;position:relative;overflow:hidden;cursor:default}
+.hstat::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.hstat:hover::before{transform:scaleX(1)}
+.hstat:hover{border-color:var(--lime-border);transform:translateY(-5px)}
+.hstat .n{font-family:'Barlow Condensed',sans-serif;font-size:3.6rem;font-weight:900;color:var(--lime);line-height:.9;letter-spacing:-1px}
+.hstat .l{color:var(--muted);font-size:.8rem;margin-top:.45rem;line-height:1.4}
+
+/* ━━━━ SECTION BASE ━━━━ */
+section{padding:80px 5%}
+.wrap{max-width:1280px;margin:0 auto}
+.lbl{display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:3.5px;text-transform:uppercase;color:var(--lime);margin-bottom:.8rem;font-family:'Barlow Condensed',sans-serif}
+.lbl-gold{color:var(--gold)}.lbl-coral{color:var(--coral)}.lbl-sky{color:var(--sky)}
+.stitle{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.02;color:var(--void);margin-bottom:1rem;text-transform:uppercase;letter-spacing:-.5px}
+.stitle-w{color:var(--white)}
+.ssub{color:#666;font-size:1rem;line-height:1.88;max-width:640px}
+.ssub-w{color:var(--muted)}
+.tc{text-align:center}.tc .ssub{margin:0 auto}
+
+/* ━━━━ EQUITY BAND ━━━━ */
+.eq-band{background:var(--dark);padding:52px 5%;border-top:1px solid rgba(200,255,0,.1);border-bottom:1px solid rgba(200,255,0,.1);position:relative;overflow:hidden}
+.eq-band::after{content:'EQUITY';position:absolute;right:-1%;top:50%;transform:translateY(-50%);font-family:'Barlow Condensed',sans-serif;font-size:clamp(7rem,14vw,13rem);font-weight:900;color:rgba(200,255,0,.03);pointer-events:none;line-height:1;letter-spacing:-4px;text-transform:uppercase}
+.eq-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 2fr;gap:4rem;align-items:center;position:relative;z-index:1}
+.eq-head{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2rem,4vw,3.2rem);color:var(--white);line-height:1.05;text-transform:uppercase;letter-spacing:-.5px}
+.eq-head em{color:var(--lime);font-style:normal}
+.eq-body p{color:var(--softer);line-height:1.88;font-size:.97rem;margin-bottom:1.5rem}
+.eq-row{display:flex;gap:2.5rem;flex-wrap:wrap}
+.eq-stat .en{font-family:'Barlow Condensed',sans-serif;font-size:2.8rem;font-weight:900;color:var(--gold);line-height:1}
+.eq-stat .el{font-size:.78rem;color:var(--muted);margin-top:.22rem;max-width:170px;line-height:1.5}
+
+/* ━━━━ CRISIS ━━━━ */
+.crisis{background:var(--dark);padding:60px 5%}
+.crisis-grid{max-width:1280px;margin:2rem auto 0;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.cc{padding:2.2rem 1.8rem;border-right:1px solid var(--border);transition:background .3s}
+.cc:last-child{border-right:none}
+.cc:hover{background:rgba(200,255,0,.03)}
+.cc-ico{font-size:1.9rem;margin-bottom:.9rem}
+.cc h3{font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:700;color:var(--gold);margin-bottom:.9rem;text-transform:uppercase;letter-spacing:.5px}
+.cc ul{list-style:none}
+.cc li{color:var(--muted);font-size:.83rem;padding:.36rem 0 .36rem 1.1rem;position:relative;line-height:1.55;border-bottom:1px solid rgba(255,255,255,.04)}
+.cc li:last-child{border-bottom:none}
+.cc li::before{content:'›';position:absolute;left:0;color:var(--lime);font-weight:700;font-size:1.2rem;line-height:1.25}
+
+/* ━━━━ DATA ━━━━ */
+.data-sec{background:var(--off)}
+.chart-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;max-width:1280px;margin:3rem auto 0}
+.chart-c{background:var(--white);border-radius:12px;padding:1.8rem;border:1px solid #E5E3DB}
+.chart-c h4{font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;color:var(--void);margin-bottom:1.4rem;letter-spacing:.3px}
+.br{margin-bottom:.9rem}
+.bl{display:flex;justify-content:space-between;font-size:.74rem;color:#888;margin-bottom:.35rem}
+.bt{background:#EBEBEB;border-radius:50px;height:8px;overflow:hidden}
+.bf{height:100%;border-radius:50px}
+.bf-l{background:var(--lime)}.bf-r{background:var(--coral)}.bf-g{background:#22C55E}.bf-a{background:var(--gold)}
+.irow{display:flex;align-items:center;gap:.9rem;padding:.7rem 0;border-bottom:1px solid #EDECE6}
+.irow:last-child{border-bottom:none}
+.irow .ico{font-size:1.65rem;flex-shrink:0}
+.irow .txt strong{display:block;font-size:.92rem;color:var(--void);font-weight:700}
+.irow .txt span{font-size:.76rem;color:#888}
+.src{font-size:.67rem;color:#AAA;margin-top:.8rem;font-style:italic}
+
+/* ━━━━ PILLARS ━━━━ */
+.pillars{background:var(--white)}
+.pill-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.9rem;max-width:1280px;margin:3rem auto 0}
+.pillar{border-radius:12px;padding:1.6rem 1.2rem;border:1.5px solid #E5E3DB;position:relative;overflow:hidden;transition:all .3s;background:var(--white)}
+.pillar::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,transparent);transition:all .3s}
+.p1::before{background:var(--lime)}.p2::before{background:var(--gold)}.p3::before{background:#C084FC}.p4::before{background:#34D399}.p5::before{background:var(--coral)}
+.pillar:hover{transform:translateY(-9px);box-shadow:0 28px 56px rgba(0,0,0,.1);border-color:transparent}
+.p-n{font-family:'Barlow Condensed',sans-serif;font-size:3.5rem;font-weight:900;color:#F0EEE8;line-height:1;margin-bottom:.25rem}
+.p-ico{font-size:1.8rem;margin-bottom:.6rem}
+.pillar h3{font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;color:var(--void);margin-bottom:.2rem;text-transform:uppercase;letter-spacing:.3px}
+.p-tag{font-size:.68rem;font-weight:700;display:block;margin-bottom:.75rem;letter-spacing:.5px;text-transform:uppercase}
+.p1 .p-tag{color:var(--lime)}.p2 .p-tag{color:var(--gold)}.p3 .p-tag{color:#A855F7}.p4 .p-tag{color:#059669}.p5 .p-tag{color:var(--coral)}
+.pillar p{font-size:.8rem;color:#666;line-height:1.72;margin-bottom:.8rem}
+.chips{display:flex;flex-wrap:wrap;gap:.28rem}
+.chip{background:var(--off);color:var(--void);font-size:.65rem;font-weight:500;padding:.2rem .55rem;border-radius:3px}
+
+/* ━━━━ SCHOOL DAY ━━━━ */
+.schoolday{background:var(--void);padding:80px 5%}
+.day-grid{max-width:1280px;margin:2.5rem auto 0;display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.ts{border-right:1px solid var(--border);padding:1.5rem .9rem;transition:background .3s}
+.ts:last-child{border-right:none}
+.ts:hover{background:rgba(200,255,0,.04)}
+.ts-time{font-size:.62rem;font-weight:700;color:var(--lime);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.4rem;font-family:'Barlow Condensed',sans-serif}
+.ts-title{font-family:'Barlow Condensed',sans-serif;font-size:.95rem;color:var(--white);margin-bottom:.4rem;font-weight:700;letter-spacing:.3px}
+.ts-desc{font-size:.76rem;color:var(--muted);line-height:1.65}
+.ts-pills{margin-top:.7rem;display:flex;flex-wrap:wrap;gap:.25rem}
+.tp{font-size:.6rem;font-weight:700;padding:.16rem .5rem;border-radius:3px;font-family:'Barlow Condensed',sans-serif;letter-spacing:.5px}
+.tp1{background:rgba(200,255,0,.15);color:var(--lime)}.tp2{background:rgba(255,197,61,.15);color:var(--gold)}.tp3{background:rgba(192,132,252,.15);color:#C084FC}.tp4{background:rgba(52,211,153,.15);color:#34D399}.tp5{background:rgba(255,77,77,.15);color:var(--coral)}
+
+/* ━━━━ CLASSROOM ━━━━ */
+.classroom{background:var(--off)}
+.cls-grid{max-width:1280px;margin:3rem auto 0;display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:start}
+.cl-img{border-radius:14px;overflow:hidden;position:relative;margin-bottom:1.1rem}
+.cl-img img{height:340px;border-radius:14px}
+.cl-cap{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(7,7,9,.88));padding:1.4rem;border-radius:0 0 14px 14px}
+.cl-cap h4{font-family:'Barlow Condensed',sans-serif;font-size:1rem;color:var(--white);margin-bottom:.2rem;letter-spacing:.5px}
+.cl-cap p{font-size:.77rem;color:rgba(255,255,255,.7)}
+.space-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.sf{background:var(--white);border-radius:10px;padding:1.05rem;border:1px solid #E5E3DB;transition:all .3s}
+.sf:hover{border-color:var(--lime);transform:translateY(-3px);box-shadow:0 6px 22px rgba(200,255,0,.1)}
+.sf .sfi{font-size:1.45rem;margin-bottom:.38rem}
+.sf h4{font-size:.81rem;color:var(--void);font-weight:700;margin-bottom:.2rem;font-family:'Barlow Condensed',sans-serif;letter-spacing:.3px;text-transform:uppercase}
+.sf p{font-size:.75rem;color:#777;line-height:1.55}
+
+/* ━━━━ ASSESSMENT ━━━━ */
+.personality{background:var(--white)}
+.ass-grid{max-width:1280px;margin:3rem auto 0;display:grid;grid-template-columns:1fr 1fr;gap:2.4rem}
+.acard{background:var(--off);border-radius:14px;padding:2.2rem;border:1px solid #E5E3DB}
+.acard h3{font-family:'Barlow Condensed',sans-serif;font-size:1.35rem;color:var(--void);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.5px}
+.acard .acsub{font-size:.85rem;color:#777;margin-bottom:1.4rem;line-height:1.72}
+.str-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-bottom:1.3rem}
+.str-box{background:var(--white);border-radius:7px;padding:.72rem .35rem;text-align:center;border:1px solid #E5E3DB;font-size:.68rem;font-weight:600;color:var(--void);transition:all .3s;cursor:pointer}
+.str-box:hover{background:var(--void);color:var(--lime);border-color:var(--void);transform:scale(1.07)}
+.str-box .si{font-size:1.15rem;margin-bottom:.2rem;display:block}
+.alink{display:inline-flex;align-items:center;gap:.5rem;background:var(--void);color:var(--lime);padding:.62rem 1.3rem;border-radius:5px;font-size:.81rem;font-weight:700;text-decoration:none;margin-top:1.1rem;transition:all .3s;font-family:'Barlow Condensed',sans-serif;letter-spacing:.5px;text-transform:uppercase}
+.alink:hover{background:var(--lime);color:var(--void);transform:translateY(-2px)}
+.asteps{list-style:none}
+.asteps li{display:flex;gap:.85rem;align-items:flex-start;padding:.78rem 0;border-bottom:1px solid #E5E3DB}
+.asteps li:last-child{border-bottom:none}
+.sc{background:var(--void);color:var(--lime);width:26px;height:26px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;flex-shrink:0;margin-top:.1rem;font-family:'Barlow Condensed',sans-serif}
+.asteps li p{font-size:.82rem;color:#777;line-height:1.6}
+.asteps li p strong{color:var(--void);display:block;margin-bottom:.14rem;font-size:.84rem;font-weight:700}
+
+/* ━━━━ SEL ━━━━ */
+.sel{background:var(--dark)}
+.sel-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;max-width:1280px;margin:3rem auto 0}
+.sel-c{background:rgba(255,255,255,.04);border-radius:12px;padding:1.8rem;border:1px solid var(--border);transition:all .3s}
+.sel-c:hover{border-color:var(--lime-border);transform:translateY(-5px);background:rgba(200,255,0,.04)}
+.sel-ico{font-size:2.1rem;margin-bottom:.8rem}
+.sel-c h3{font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;color:var(--white);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.5px}
+.sel-c p{font-size:.82rem;color:var(--muted);line-height:1.78;margin-bottom:.9rem}
+.sel-ul{list-style:none}
+.sel-ul li{font-size:.79rem;color:var(--softer);padding:.35rem 0 .35rem 1.1rem;position:relative;border-bottom:1px solid rgba(255,255,255,.05)}
+.sel-ul li:last-child{border-bottom:none}
+.sel-ul li::before{content:'✓';position:absolute;left:0;color:var(--lime);font-weight:700}
+.sel-bot{max-width:1280px;margin:1.7rem auto 0;display:grid;grid-template-columns:1fr 1fr;gap:1.3rem}
+.sel-chart{background:rgba(255,255,255,.04);border-radius:12px;padding:1.7rem;border:1px solid var(--border)}
+.sel-chart h4{font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;color:var(--gold);margin-bottom:1.1rem;letter-spacing:.3px}
+.brd .bl{color:var(--muted)}.brd .bt{background:rgba(255,255,255,.07)}
+.sel-res{background:rgba(200,255,0,.05);border-radius:12px;padding:1.7rem;border:1px solid var(--lime-border)}
+.sel-res h4{font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;color:var(--lime);margin-bottom:1.1rem;letter-spacing:.3px}
+.rlink{display:flex;align-items:center;gap:.75rem;background:rgba(255,255,255,.04);border-radius:7px;padding:.75rem;text-decoration:none;color:var(--softer);font-size:.79rem;margin-bottom:.5rem;transition:all .25s;border:1px solid transparent}
+.rlink:last-child{margin-bottom:0}
+.rlink:hover{background:rgba(200,255,0,.1);border-color:var(--lime-border)}
+.rlink strong{display:block;color:var(--white);margin-bottom:.1rem;font-size:.81rem;font-weight:700}
+
+/* ━━━━ AI LEARNING ━━━━ */
+.ai-learn{background:var(--void);padding:80px 5%}
+.ai-grid{max-width:1280px;margin:3rem auto 0;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.ai-feats{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.aif{background:var(--card);border-radius:10px;padding:1.05rem;border:1px solid var(--border);transition:all .3s}
+.aif:hover{background:rgba(200,255,0,.06);border-color:var(--lime-border)}
+.aif .afi{font-size:1.55rem;margin-bottom:.38rem}
+.aif h4{font-family:'Barlow Condensed',sans-serif;font-size:.95rem;color:var(--white);font-weight:700;margin-bottom:.22rem;text-transform:uppercase;letter-spacing:.3px}
+.aif p{color:var(--muted);font-size:.75rem;line-height:1.55}
+.fac-box{background:rgba(255,197,61,.06);border:1px solid rgba(255,197,61,.2);border-radius:10px;padding:1.3rem;margin-top:1.1rem}
+.fac-box h4{font-family:'Barlow Condensed',sans-serif;color:var(--gold);margin-bottom:.55rem;font-size:1rem;text-transform:uppercase;letter-spacing:.3px}
+.fac-box p{color:var(--softer);font-size:.8rem;line-height:1.78}
+.ai-visual{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:14px;padding:1.8rem}
+.ai-visual h4{font-family:'Barlow Condensed',sans-serif;color:var(--lime);font-size:1.05rem;margin-bottom:1.3rem;text-transform:uppercase;letter-spacing:.5px}
+.ai-flow{display:flex;flex-direction:column;gap:.65rem}
+.ai-step{display:flex;gap:.9rem;align-items:flex-start}
+.ai-sn{width:26px;height:26px;border-radius:4px;background:var(--lime);color:var(--void);display:flex;align-items:center;justify-content:center;font-size:.74rem;font-weight:900;flex-shrink:0;margin-top:.08rem;font-family:'Barlow Condensed',sans-serif}
+.ai-st strong{display:block;color:var(--white);font-size:.83rem;margin-bottom:.14rem;font-weight:700;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.3px}
+.ai-st p{color:var(--muted);font-size:.75rem;line-height:1.55}
+.ai-con{width:1.5px;height:14px;background:rgba(200,255,0,.18);margin-left:12px}
+
+/* ━━━━ COLLEGE ━━━━ */
+.college{background:var(--off)}
+.col-grid{max-width:1280px;margin:3rem auto 0;display:grid;grid-template-columns:1fr 1fr;gap:2.4rem}
+.col-steps{display:flex;flex-direction:column;gap:.55rem}
+.col-step{display:grid;grid-template-columns:auto 1fr;gap:.85rem;background:var(--white);border-radius:9px;padding:1.05rem;border:1px solid #E5E3DB;align-items:start;transition:all .3s}
+.col-step:hover{border-color:var(--lime);transform:translateX(5px)}
+.cs-g{background:var(--void);color:var(--lime);border-radius:5px;padding:.28rem .6rem;font-size:.69rem;font-weight:900;text-align:center;min-width:46px;white-space:nowrap;font-family:'Barlow Condensed',sans-serif;letter-spacing:.5px}
+.cs-c h4{font-family:'Barlow Condensed',sans-serif;font-size:.95rem;color:var(--void);font-weight:700;margin-bottom:.18rem;text-transform:uppercase;letter-spacing:.3px}
+.cs-c p{font-size:.76rem;color:#777;line-height:1.5}
+.path-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+.pathway{background:var(--white);border-radius:9px;padding:.95rem;border:1px solid #E5E3DB;text-align:center;transition:all .3s}
+.pathway:hover{border-color:var(--lime);transform:translateY(-3px);box-shadow:0 6px 20px rgba(200,255,0,.1)}
+.pathway .pi{font-size:1.65rem;margin-bottom:.38rem}
+.pathway h4{font-family:'Barlow Condensed',sans-serif;font-size:.9rem;color:var(--void);font-weight:700;margin-bottom:.18rem;text-transform:uppercase;letter-spacing:.2px}
+.pathway p{font-size:.72rem;color:#777;line-height:1.4}
+.col-res{background:var(--void);border-radius:10px;padding:1.3rem;margin-top:1.1rem}
+.col-res h4{font-family:'Barlow Condensed',sans-serif;color:var(--lime);font-size:1rem;margin-bottom:.75rem;text-transform:uppercase;letter-spacing:.5px}
+.col-res a{display:block;color:var(--muted);text-decoration:none;font-size:.79rem;padding:.28rem 0;transition:color .2s;border-bottom:1px solid rgba(255,255,255,.05)}
+.col-res a:last-child{border-bottom:none}
+.col-res a:hover{color:var(--lime)}
+
+/* ━━━━ RESTORATIVE ━━━━ */
+.restorative{background:var(--white)}
+.rest-grid{max-width:1280px;margin:3rem auto 0;display:grid;grid-template-columns:1.1fr .9fr;gap:2.4rem;align-items:start}
+.circle-vis{background:var(--void);border-radius:18px;padding:2.4rem;text-align:center}
+.circle-ring{width:160px;height:160px;border-radius:50%;border:1.5px solid rgba(200,255,0,.3);margin:0 auto 2rem;display:flex;align-items:center;justify-content:center;position:relative}
+.circle-ring::before{content:'';position:absolute;inset:14px;border-radius:50%;border:1px dashed rgba(255,255,255,.07)}
+.ctr p{font-size:.75rem;color:var(--muted);font-weight:700;font-family:'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;margin-top:.3rem}
+.cpts{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;text-align:left}
+.cp{display:flex;gap:.55rem;align-items:flex-start}
+.cp-ico{font-size:1.15rem;flex-shrink:0;margin-top:.07rem}
+.cp-txt strong{display:block;color:var(--white);font-size:.79rem;margin-bottom:.1rem;font-family:'Barlow Condensed',sans-serif;letter-spacing:.3px;text-transform:uppercase}
+.cp-txt p{font-size:.72rem;color:var(--muted);line-height:1.5}
+.norms h3{font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;color:var(--void);margin-bottom:1.1rem;text-transform:uppercase;letter-spacing:.5px}
+.norm-list{display:flex;flex-direction:column;gap:.45rem;margin-bottom:1.3rem}
+.norm{display:flex;align-items:center;gap:.85rem;background:var(--off);border-radius:8px;padding:.82rem .95rem;transition:all .3s}
+.norm:hover{background:#E8F9D4;transform:translateX(4px)}
+.norm-ico{font-size:1.25rem;flex-shrink:0}
+.norm p{font-size:.82rem;color:var(--void);font-weight:500}
+.ff{background:var(--void);border-radius:10px;padding:1.25rem}
+.ff h4{font-family:'Barlow Condensed',sans-serif;color:var(--lime);margin-bottom:.55rem;font-size:1rem;text-transform:uppercase;letter-spacing:.5px}
+.ff p{font-size:.79rem;color:var(--softer);line-height:1.78}
+
+/* ━━━━ PROGRAMS ━━━━ */
+.programs{background:var(--off)}
+.prog-grid{max-width:1280px;margin:3rem auto 0;display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem}
+.prog{background:var(--white);border-radius:12px;padding:2rem;border:1px solid #E5E3DB;display:flex;flex-direction:column;transition:all .3s}
+.prog:hover{transform:translateY(-5px);box-shadow:0 18px 44px rgba(0,0,0,.08);border-color:var(--lime)}
+.prog-n{width:40px;height:40px;background:var(--void);color:var(--lime);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.15rem;margin-bottom:1rem}
+.prog h3{font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;color:var(--void);margin-bottom:.6rem;text-transform:uppercase;letter-spacing:.3px}
+.prog p{font-size:.83rem;color:#666;line-height:1.78;flex:1;margin-bottom:1rem}
+.pmeta{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;background:var(--off);border-radius:7px;padding:.85rem;margin-bottom:1rem}
+.pm strong{display:block;font-size:.62rem;color:#AAA;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.12rem;font-family:'Barlow Condensed',sans-serif}
+.pm span{font-size:.8rem;color:var(--void);font-weight:600}
+
+/* ━━━━ RESULTS ━━━━ */
+.results{background:var(--dark)}
+.res-4{max-width:1280px;margin:3rem auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.result{text-align:center;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:2rem 1.3rem;transition:all .3s}
+.result:hover{background:rgba(200,255,0,.05);border-color:var(--lime-border);transform:scale(1.05)}
+.result .big{font-family:'Barlow Condensed',sans-serif;font-size:3.5rem;font-weight:900;color:var(--lime);line-height:.9;letter-spacing:-1px}
+.result .rl{font-size:.88rem;font-weight:600;color:var(--white);margin:.42rem 0 .2rem;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.3px}
+.result .rd{font-size:.76rem;color:var(--muted)}
+.ba-2{max-width:1280px;margin:2rem auto 0;display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.ba{border-radius:12px;padding:2rem}
+.ba-b{background:rgba(255,77,77,.07);border:1px solid rgba(255,77,77,.18)}
+.ba-a{background:rgba(34,197,94,.07);border:1px solid rgba(34,197,94,.18)}
+.ba h4{font-family:'Barlow Condensed',sans-serif;font-size:1rem;margin-bottom:1rem;text-transform:uppercase;letter-spacing:.5px}
+.ba-b h4{color:#FCA5A5}.ba-a h4{color:#86EFAC}
+.ba ul{list-style:none}
+.ba li{font-size:.82rem;padding:.36rem 0 .36rem 1.1rem;position:relative;border-bottom:1px solid rgba(255,255,255,.05)}
+.ba li:last-child{border-bottom:none}
+.ba-b li{color:var(--muted)}.ba-a li{color:var(--softer)}
+.ba-b li::before{content:'✗';position:absolute;left:0;color:#F87171}
+.ba-a li::before{content:'✓';position:absolute;left:0;color:#4ADE80}
+
+/* ━━━━ CTLE ━━━━ */
+.ctle{background:var(--off)}
+.ctle-4{max-width:1280px;margin:2.5rem auto 1.4rem;display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem}
+.ctle-b{background:var(--white);border-radius:10px;padding:1.4rem;text-align:center;border:1px solid #E5E3DB}
+.ctle-b .ck{font-size:1.8rem;color:#22C55E;margin-bottom:.65rem}
+.ctle-b h4{font-family:'Barlow Condensed',sans-serif;font-size:.95rem;color:var(--void);margin-bottom:.28rem;text-transform:uppercase;letter-spacing:.3px}
+.ctle-b p{font-size:.76rem;color:#888;line-height:1.5}
+.ct{max-width:940px;margin:0 auto;background:var(--white);border-radius:12px;overflow:hidden;border:1px solid #E5E3DB}
+.ct table{width:100%;border-collapse:collapse;font-size:.81rem}
+.ct th{background:var(--void);color:var(--white);padding:.8rem 1rem;text-align:left;font-weight:700;font-family:'Barlow Condensed',sans-serif;letter-spacing:.5px;text-transform:uppercase}
+.ct th:first-child{color:var(--lime)}
+.ct td{padding:.74rem 1rem;border-bottom:1px solid #F0EEE8;color:var(--void)}
+.ct tr:last-child td{border-bottom:none;font-weight:700;background:#F0FFF0}
+.ct tr:nth-child(even) td{background:#FAFAF7}
+.ok{display:inline-block;background:#DCFCE7;color:#15803D;font-size:.66rem;font-weight:700;padding:.16rem .55rem;border-radius:3px;font-family:'Barlow Condensed',sans-serif;letter-spacing:.5px}
+
+/* ━━━━ TESTIMONIALS ━━━━ */
+.testi{background:var(--white)}
+.testi-grid{max-width:940px;margin:3rem auto 0;display:grid;grid-template-columns:repeat(2,1fr);gap:1.3rem}
+.tcard{background:var(--off);border-radius:12px;padding:1.75rem;border-left:3px solid var(--lime);transition:all .3s}
+.tcard:hover{border-left-color:var(--gold);box-shadow:0 8px 28px rgba(0,0,0,.06)}
+.tcard p{font-size:.93rem;font-style:italic;line-height:1.85;color:var(--void);margin-bottom:.95rem}
+.ta{font-weight:700;color:var(--void);font-size:.86rem;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.5px}
+.tr{font-size:.76rem;color:#888}
+
+/* ━━━━ CTA ━━━━ */
+.cta-sec{background:var(--void);padding:90px 5%;text-align:center;position:relative;overflow:hidden}
+.cta-sec::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:80px 80px;pointer-events:none}
+.cta-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(200,255,0,.09) 0%,transparent 70%);pointer-events:none}
+.cta-inner{position:relative;z-index:1}
+
+/* BIG CTA LOGO */
+.cta-logo-wrap{display:flex;align-items:center;justify-content:center;gap:20px;margin-bottom:2.5rem}
+.cta-logo-words .cw-top{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:var(--white);letter-spacing:6px;text-transform:uppercase;line-height:1}
+.cta-logo-words .cw-top .lime{color:var(--lime)}
+.cta-logo-words .cw-mid{font-family:'Barlow Condensed',sans-serif;font-size:48px;font-weight:900;color:var(--lime);letter-spacing:3px;text-transform:uppercase;line-height:.9;margin-top:2px}
+.cta-logo-words .cw-bot{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;color:var(--gold);letter-spacing:4px;text-transform:uppercase;margin-top:4px}
+
+.domain-pill{display:inline-block;background:var(--lime-glow);border:1px solid var(--lime-border);color:var(--lime);font-size:.7rem;font-weight:700;letter-spacing:2.5px;padding:.32rem .9rem;border-radius:2px;margin-bottom:1.5rem;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase}
+.cta-inner h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2rem,4vw,3rem);color:var(--white);margin-bottom:1rem;text-transform:uppercase;letter-spacing:-.5px}
+.cta-inner h2 span{color:var(--lime)}
+.cta-inner p{font-size:1rem;color:var(--muted);max-width:510px;margin:0 auto 2.5rem;line-height:1.88}
+.steps-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;max-width:800px;margin:0 auto 2.5rem}
+.step-b{background:rgba(255,255,255,.05);border-radius:8px;padding:1.15rem;border:1px solid var(--border)}
+.step-b .sn{font-family:'Barlow Condensed',sans-serif;font-size:2.2rem;font-weight:900;color:rgba(200,255,0,.2);line-height:1;margin-bottom:.32rem}
+.step-b p{font-size:.8rem;color:var(--softer);line-height:1.5}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.cta-contact{margin-top:1.7rem;font-size:.87rem;color:var(--muted)}
+.cta-contact a{color:var(--lime);text-decoration:none}
+
+/* ━━━━ FOOTER ━━━━ */
+footer{background:var(--dark);border-top:1px solid var(--border);padding:52px 5% 26px}
+.foot-wrap{max-width:1280px;margin:0 auto 2.4rem;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.8rem}
+.foot-brand p{font-size:.82rem;color:var(--muted);line-height:1.78;margin:.9rem 0}
+.foot-brand a{display:block;color:var(--muted);text-decoration:none;font-size:.82rem;margin-bottom:.38rem;transition:color .2s}
+.foot-brand a:hover{color:var(--lime)}
+.fcol h4{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;color:var(--white);letter-spacing:3px;text-transform:uppercase;margin-bottom:.9rem}
+.fcol ul{list-style:none}
+.fcol li{margin-bottom:.45rem}
+.fcol a{color:var(--muted);text-decoration:none;font-size:.82rem;transition:color .2s}
+.fcol a:hover{color:var(--lime)}
+.foot-bottom{max-width:1280px;margin:0 auto;padding-top:1.4rem;border-top:1px solid var(--border);text-align:center;font-size:.76rem;color:rgba(255,255,255,.25)}
+.foot-bottom span{color:var(--lime)}
+
+/* ━━━━ RESPONSIVE ━━━━ */
+@media(max-width:1100px){
+  .pill-grid{grid-template-columns:repeat(3,1fr)}
+  .day-grid{grid-template-columns:repeat(3,1fr)}
+  .chart-row{grid-template-columns:1fr 1fr}
+  .res-4{grid-template-columns:repeat(2,1fr)}
+  .ctle-4{grid-template-columns:repeat(2,1fr)}
+  .foot-wrap{grid-template-columns:1fr 1fr;gap:2rem}
+}
+@media(max-width:768px){
+  nav .nav-links{display:none}
+  .hero-inner,.eq-inner,.cls-grid,.ass-grid,.ai-grid,.col-grid,.rest-grid,.ba-2,.sel-bot{grid-template-columns:1fr}
+  .hero-stats,.str-grid,.ai-feats,.path-grid,.space-grid,.sel-3,.pill-grid{grid-template-columns:1fr 1fr}
+  .crisis-grid,.day-grid,.chart-row,.prog-grid,.testi-grid{grid-template-columns:1fr}
+  .res-4,.ctle-4,.steps-row{grid-template-columns:1fr 1fr}
+  .foot-wrap{grid-template-columns:1fr}
+  .eq-inner{grid-template-columns:1fr}
+  section{padding:56px 1.2rem}
+  .ct{overflow-x:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div class="nav-i">
+    <a class="nav-logo" href="#home">
+      <!-- NAT LOGO MARK — diamond lattice with 4-star pulse -->
+      <svg class="nl-icon" width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- outer diamond ring -->
+        <path d="M21 2L40 21L21 40L2 21Z" stroke="#C8FF00" stroke-width="1.4" fill="none" opacity=".3"/>
+        <!-- inner diamond fill -->
+        <path d="M21 10L32 21L21 32L10 21Z" fill="rgba(200,255,0,0.07)" stroke="#C8FF00" stroke-width="1"/>
+        <!-- 4-point star / centre spark -->
+        <path d="M21 16 L22.2 19.8 L26 21 L22.2 22.2 L21 26 L19.8 22.2 L16 21 L19.8 19.8 Z" fill="#C8FF00"/>
+        <!-- corner dots -->
+        <circle cx="21" cy="10" r="2.2" fill="#FFC53D"/>
+        <circle cx="32" cy="21" r="2.2" fill="#FFC53D"/>
+        <circle cx="21" cy="32" r="2.2" fill="#FFC53D"/>
+        <circle cx="10" cy="21" r="2.2" fill="#FFC53D"/>
+        <!-- spoke lines -->
+        <line x1="21" y1="15" x2="21" y2="12" stroke="#C8FF00" stroke-width="1.1" opacity=".5"/>
+        <line x1="27" y1="21" x2="30" y2="21" stroke="#C8FF00" stroke-width="1.1" opacity=".5"/>
+        <line x1="21" y1="27" x2="21" y2="30" stroke="#C8FF00" stroke-width="1.1" opacity=".5"/>
+        <line x1="15" y1="21" x2="12" y2="21" stroke="#C8FF00" stroke-width="1.1" opacity=".5"/>
+      </svg>
+      <div class="nl-words">
+        <span class="nl-top"><span class="ai-w">NEW</span> AGE</span>
+        <span class="nl-btm">TALENT</span>
+        <span class="nl-sub">AI AGE TALENT DEVELOPMENT</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#pillars">5 Pillars</a></li>
+      <li><a href="#schoolday">School Day</a></li>
+      <li><a href="#sel">SEL</a></li>
+      <li><a href="#ai-learn">AI Learning</a></li>
+      <li><a href="#college">College Path</a></li>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#contact" class="nav-cta">Get Started</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="home">
+  <div class="hero-scanlines"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-blob1"></div>
+  <div class="hero-blob2"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="h-tag"><span class="h-tag-dot"></span>newagetalent.org</div>
+      <h1>
+        <span class="lime">AI Age</span><br>
+        <span class="stroke-lime">Talent</span><br>
+        Development
+      </h1>
+      <p class="hero-desc">When AI tutors, writes and answers everything — schools must become what machines never can: places of deep human connection, purpose &amp; belonging. <strong>Especially for urban youth the system has pushed aside.</strong></p>
+      <div class="hero-btns">
+        <a href="#pillars" class="btn btn-lime">Explore the Five Pillars</a>
+        <a href="#contact" class="btn btn-ghost">Schedule Consultation</a>
+      </div>
+    </div>
+    <div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="n">96%</div><div class="l">Daily Attendance After Year 1</div></div>
+        <div class="hstat"><div class="n">90%</div><div class="l">Teacher Retention Rate</div></div>
+        <div class="hstat"><div class="n">58%</div><div class="l">Suspension Reduction</div></div>
+        <div class="hstat"><div class="n">176</div><div class="l">NY CTLE Hours — Year 1</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EQUITY ══ -->
+<section class="eq-band" id="equity">
+  <div class="eq-inner">
+    <div>
+      <p class="lbl lbl-coral" style="margin-bottom:.8rem">Equity &amp; Inclusion</p>
+      <h2 class="eq-head">Every student deserves the <em>talent</em> the AI Age can unlock</h2>
+    </div>
+    <div class="eq-body">
+      <p>The students most harmed by the broken system are urban youth, students of color, and those from under-resourced communities. AI disruption is not neutral — it risks widening every divide. New Age Talent centers equity in every pillar, every program, every day.</p>
+      <div class="eq-row">
+        <div class="eq-stat"><div class="en">68%</div><div class="el">of Black &amp; Latino students feel unseen by teachers (NCES 2023)</div></div>
+        <div class="eq-stat"><div class="en">41%</div><div class="el">chronic absenteeism in high-poverty urban schools</div></div>
+        <div class="eq-stat"><div class="en">3×</div><div class="el">more suspensions for students of color vs. white peers</div></div>
+        <div class="eq-stat"><div class="en">$0</div><div class="el">AI tool access for 1 in 3 low-income students at home</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CRISIS ══ -->
+<section class="crisis">
+  <div class="crisis-grid">
+    <div class="cc"><div class="cc-ico">📉</div><h3>Student Disengagement Crisis</h3><ul><li>Chronic absenteeism up 30% post-COVID nationally</li><li>Attendance below 90% in urban charter networks</li><li>"Why does school matter?" — heard every single day</li><li>40% of teens report persistent sadness or hopelessness</li><li>Urban youth 2× more likely to disengage permanently</li></ul></div>
+    <div class="cc"><div class="cc-ico">🤖</div><h3>AI Disruption — Zero Response</h3><ul><li>ChatGPT tutors, writes essays, solves any problem</li><li>0% of teachers have AI fluency training</li><li>Academic integrity collapse — no clear school policy</li><li>Low-income students lack AI access &amp; digital literacy</li><li>50% of entry-level jobs at automation risk by 2030</li></ul></div>
+    <div class="cc"><div class="cc-ico">🚪</div><h3>Teacher Exodus Accelerating</h3><ul><li>50% of teachers leave within 5 years nationally</li><li>Urban schools lose teachers at 2× the national rate</li><li>$20K average cost per teacher replacement</li><li>Students of color most impacted by high turnover</li><li>Teachers feel like "content delivery robots" — burning out</li></ul></div>
+  </div>
+</section>
+
+<!-- ══ DATA ══ -->
+<section class="data-sec" id="data">
+  <div class="wrap tc">
+    <div class="lbl">Real Data · Real Stakes</div>
+    <h2 class="stitle">How Students &amp; Educators Struggle Today</h2>
+    <p class="ssub">The numbers demand urgency. The current system is failing the students who need it most.</p>
+  </div>
+  <div class="chart-row">
+    <div class="chart-c"><h4>📊 Student Engagement — Before &amp; After</h4>
+      <div class="br"><div class="bl"><span>Feel connected to school (national)</span><span style="color:var(--coral);font-weight:700">32%</span></div><div class="bt"><div class="bf bf-r" style="width:32%"></div></div></div>
+      <div class="br"><div class="bl"><span>Have a trusted teacher (national)</span><span style="color:var(--gold);font-weight:700">45%</span></div><div class="bt"><div class="bf bf-a" style="width:45%"></div></div></div>
+      <div class="br"><div class="bl"><span>See school as relevant (urban)</span><span style="color:var(--coral);font-weight:700">38%</span></div><div class="bt"><div class="bf bf-r" style="width:38%"></div></div></div>
+      <div class="br"><div class="bl"><span>Connected — after New Age Talent</span><span style="color:#22C55E;font-weight:700">89%</span></div><div class="bt"><div class="bf bf-g" style="width:89%"></div></div></div>
+      <p class="src">Source: Gallup 2023 · Pilot school data 2024</p></div>
+    <div class="chart-c"><h4>👩‍🏫 Teacher Experience in Pilot Schools</h4>
+      <div class="irow"><div class="ico">😰</div><div class="txt"><strong>72% felt underprepared</strong><span>for student mental health needs before training</span></div></div>
+      <div class="irow"><div class="ico">🤖</div><div class="txt"><strong>0% had any AI training</strong><span>before joining the five-pillar program</span></div></div>
+      <div class="irow"><div class="ico">💪</div><div class="txt"><strong>88% felt confident</strong><span>in relational skills after Summer Institute</span></div></div>
+      <div class="irow"><div class="ico">❤️</div><div class="txt"><strong>94% planned to return</strong><span>vs. 52% in control group schools</span></div></div></div>
+    <div class="chart-c"><h4>🏙️ Urban Youth — Opportunity Gap</h4>
+      <div class="br"><div class="bl"><span>Graduation rate — high-poverty schools</span><span style="color:var(--coral);font-weight:700">71%</span></div><div class="bt"><div class="bf bf-r" style="width:71%"></div></div></div>
+      <div class="br"><div class="bl"><span>Access to college counselor</span><span style="color:var(--gold);font-weight:700">48%</span></div><div class="bt"><div class="bf bf-a" style="width:48%"></div></div></div>
+      <div class="br"><div class="bl"><span>Know 3+ career pathways</span><span style="color:var(--coral);font-weight:700">22%</span></div><div class="bt"><div class="bf bf-r" style="width:22%"></div></div></div>
+      <div class="br"><div class="bl"><span>Know 3+ pathways — after model</span><span style="color:#22C55E;font-weight:700">91%</span></div><div class="bt"><div class="bf bf-g" style="width:91%"></div></div></div>
+      <p class="src">Source: NCES 2023 · Education Trust · Pilot data</p></div>
+  </div>
+</section>
+
+<!-- ══ PILLARS ══ -->
+<section class="pillars" id="pillars">
+  <div class="wrap tc">
+    <div class="lbl">The Framework</div>
+    <h2 class="stitle">Five Pillars of AI Age Teaching</h2>
+    <p class="ssub">What teachers must master when AI handles content — and human infrastructure becomes the irreplaceable core of education</p>
+  </div>
+  <div class="pill-grid">
+    <div class="pillar p1"><div class="p-n">01</div><div class="p-ico">🤝</div><h3>Relational Mastery</h3><span class="p-tag">The Human Anchor</span><p>Build deep trust. Create belonging. Respond to trauma with skill. Be the consistent adult who shows up for every student, every day.</p><div class="chips"><span class="chip">Mental Health First Aid</span><span class="chip">Restorative Circles</span><span class="chip">Trauma-Informed</span><span class="chip">Weekly 1:1s</span></div></div>
+    <div class="pillar p2"><div class="p-n">02</div><div class="p-ico">🧠</div><h3>Cognitive Coaching</h3><span class="p-tag">Teaching Thinking</span><p>Teach metacognition, not content. Diagnose student thinking in real time. Design AI-resistant projects requiring human judgment.</p><div class="chips"><span class="chip">Metacognition</span><span class="chip">PBL Design</span><span class="chip">AI Fluency</span><span class="chip">Scaffolding</span></div></div>
+    <div class="pillar p3"><div class="p-n">03</div><div class="p-ico">🎯</div><h3>Purpose Architecture</h3><span class="p-tag">Navigating the Future</span><p>Help students find their "why." Connect learning to identity. Expose them to pathways the system has historically hidden.</p><div class="chips"><span class="chip">North Star</span><span class="chip">Career Exposure</span><span class="chip">Coaching</span><span class="chip">Portfolios</span></div></div>
+    <div class="pillar p4"><div class="p-n">04</div><div class="p-ico">🌱</div><h3>SEL &amp; Identity</h3><span class="p-tag">Know Yourself First</span><p>Teach students who they are before teaching what to know. Soft skills, conflict resolution, resilience — these are the real curriculum.</p><div class="chips"><span class="chip">Strengths Assessment</span><span class="chip">Soft Skills</span><span class="chip">Conflict Resolution</span><span class="chip">Advisory</span></div></div>
+    <div class="pillar p5"><div class="p-n">05</div><div class="p-ico">⚖️</div><h3>Equity &amp; Advocacy</h3><span class="p-tag">Every Student, Every Chance</span><p>Dismantle barriers. Advocate fiercely. Make AI tools instruments of liberation — not new walls excluding students who need school most.</p><div class="chips"><span class="chip">Cultural Competency</span><span class="chip">Family Engagement</span><span class="chip">Digital Equity</span><span class="chip">Advocacy</span></div></div>
+  </div>
+</section>
+
+<!-- ══ SCHOOL DAY ══ -->
+<section class="schoolday" id="schoolday">
+  <div class="wrap tc">
+    <div class="lbl lbl-gold">A Typical Day</div>
+    <h2 class="stitle stitle-w">What an AI Age School Day Looks Like</h2>
+    <p class="ssub ssub-w" style="margin:0 auto">Every hour intentional. Every moment building relationship, thinking, or purpose.</p>
+  </div>
+  <div class="day-grid">
+    <div class="ts"><div class="ts-time">7:45 AM</div><div class="ts-title">🚪 Door Welcome</div><div class="ts-desc">Teacher greets every student by name. Notes who seems off. Micro-connections before the day begins.</div><div class="ts-pills"><span class="tp tp1">P1</span><span class="tp tp5">P5</span></div></div>
+    <div class="ts"><div class="ts-time">8:00 AM</div><div class="ts-title">🔵 Advisory Circle</div><div class="ts-desc">30-min restorative circle. Goal-setting, check-ins, soft skill lesson, peer support — relational heartbeat of school.</div><div class="ts-pills"><span class="tp tp1">P1</span><span class="tp tp4">P4</span></div></div>
+    <div class="ts"><div class="ts-time">8:30 AM</div><div class="ts-title">🤖 AI Warm-Up</div><div class="ts-desc">AI-adaptive practice. Teacher reviews overnight data — who struggled, who needs a 1:1 today, who is ready for extension.</div><div class="ts-pills"><span class="tp tp2">P2</span><span class="tp tp5">P5</span></div></div>
+    <div class="ts"><div class="ts-time">9:00 AM</div><div class="ts-title">🎯 Project Work</div><div class="ts-desc">Learning stations on authentic project. Teacher coaches small groups. Structured chaos — human thinking required.</div><div class="ts-pills"><span class="tp tp2">P2</span><span class="tp tp3">P3</span></div></div>
+    <div class="ts"><div class="ts-time">11:00 AM</div><div class="ts-title">💪 PE &amp; Wellness</div><div class="ts-desc">60+ minutes daily — non-negotiable. Team sports, yoga, mindfulness, student choice. Brain health through movement.</div><div class="ts-pills"><span class="tp tp1">P1</span><span class="tp tp4">P4</span></div></div>
+    <div class="ts"><div class="ts-time">1:00 PM</div><div class="ts-title">🎤 Purpose Time</div><div class="ts-desc">Career speaker, North Star reflection, internship coordination, or college advising. Every student exploring their future — every week.</div><div class="ts-pills"><span class="tp tp3">P3</span><span class="tp tp5">P5</span></div></div>
+  </div>
+</section>
+
+<!-- ══ CLASSROOM ══ -->
+<section class="classroom" id="classroom">
+  <div class="wrap">
+    <div class="lbl">The Learning Environment</div>
+    <h2 class="stitle">What the AI Age Classroom Looks Like</h2>
+    <p class="ssub">Not rows of desks. A flexible, warm, structured-but-human space designed for deep thinking and deeper connection.</p>
+  </div>
+  <div class="cls-grid">
+    <div>
+      <div class="cl-img"><img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?w=800&q=80" alt="Flexible AI-age classroom"><div class="cl-cap"><h4>Flexible, Warm, Student-Centered</h4><p>Learning stations replace rows. Comfort replaces compliance.</p></div></div>
+      <div class="cl-img"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&q=80" alt="Restorative circle"><div class="cl-cap"><h4>Restorative Circle Ready</h4><p>Every classroom rearranges in seconds for community or repair.</p></div></div>
+    </div>
+    <div class="space-grid">
+      <div class="sf"><div class="sfi">🪑</div><h4>Flexible Furniture</h4><p>Rolling chairs, standing desks, floor cushions — students choose what helps them think</p></div>
+      <div class="sf"><div class="sfi">🏝️</div><h4>Learning Stations</h4><p>Collaboration corner, AI research station, maker space, quiet pod — all in one room</p></div>
+      <div class="sf"><div class="sfi">🎨</div><h4>Student-Owned Walls</h4><p>Student work, North Star visions, co-created norms, cultural celebrations everywhere</p></div>
+      <div class="sf"><div class="sfi">🤝</div><h4>Circle Space</h4><p>Always ready for advisory, restoration, or community building in seconds</p></div>
+      <div class="sf"><div class="sfi">💻</div><h4>Flip Classroom Tech</h4><p>Content via AI at home. Class time = coaching, creating, collaborating — never lecturing</p></div>
+      <div class="sf"><div class="sfi">🌿</div><h4>Sensory &amp; Comfort</h4><p>Plants, natural light, fidget tools — regulating nervous systems, not policing behavior</p></div>
+      <div class="sf"><div class="sfi">📋</div><h4>Co-Created Norms</h4><p>Class norms built together Week 1. Broken? Repaired together — never just punished.</p></div>
+      <div class="sf"><div class="sfi">💛</div><h4>Firm &amp; Friendly</h4><p>High expectations + high warmth. Students know the boundary AND feel cared for near it</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ASSESSMENT ══ -->
+<section class="personality" id="assessment">
+  <div class="wrap">
+    <div class="lbl">Know Your Students First</div>
+    <h2 class="stitle">Personality &amp; Cognitive Diagnostics</h2>
+    <p class="ssub">You cannot teach a student you don't know. Every student assessed in the first six weeks — before any academic pressure.</p>
+  </div>
+  <div class="ass-grid">
+    <div class="acard">
+      <h3>🔬 Strengths-Based Assessment</h3>
+      <p class="acsub">Research-validated tools helping every student understand their unique profile before we ask them to perform academically</p>
+      <div class="str-grid">
+        <div class="str-box"><span class="si">⚡</span>Achiever</div><div class="str-box"><span class="si">🎯</span>Focus</div>
+        <div class="str-box"><span class="si">🤝</span>Relator</div><div class="str-box"><span class="si">💡</span>Ideation</div>
+        <div class="str-box"><span class="si">📚</span>Learner</div><div class="str-box"><span class="si">🔗</span>Connectedness</div>
+        <div class="str-box"><span class="si">🌟</span>Positivity</div><div class="str-box"><span class="si">🎙️</span>Communication</div>
+      </div>
+      <a href="https://high5test.com/cliftonstrengths-free/" target="_blank" class="alink">🔗 Free High5 Strengths Test →</a>
+      <p style="font-size:.71rem;color:#AAA;margin-top:.8rem">Also used: VIA Character Strengths · Gardner Multiple Intelligences · Holland Career Codes</p>
+    </div>
+    <div class="acard">
+      <h3>📋 Diagnostic Process — Weeks 1–6</h3>
+      <p class="acsub">A structured onboarding that treats every student as a whole person, not a test score</p>
+      <ul class="asteps">
+        <li><div class="sc">1</div><p><strong>Week 1: Who Am I?</strong>Strengths assessment, VIA Character inventory, learning style quiz. Students debrief in small groups.</p></li>
+        <li><div class="sc">2</div><p><strong>Week 2: How Do I Learn?</strong>Adaptive cognitive diagnostics — framed as "mapping your starting point," never a grade.</p></li>
+        <li><div class="sc">3</div><p><strong>Weeks 3–4: Emotional Intelligence</strong>Self-awareness, empathy, regulation baseline. Window of Tolerance education.</p></li>
+        <li><div class="sc">4</div><p><strong>Week 5: Career Interests</strong>Holland Code assessment. Connecting strengths to pathways students had never considered.</p></li>
+        <li><div class="sc">5</div><p><strong>Week 6: North Star Draft</strong>Students synthesize: Who am I? What do I care about? Where am I going?</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SEL ══ -->
+<section class="sel" id="sel">
+  <div class="wrap tc">
+    <div class="lbl">Social-Emotional Learning</div>
+    <h2 class="stitle stitle-w">Know Yourself · Build Skills · Thrive Together</h2>
+    <p class="ssub ssub-w" style="margin:0 auto">SEL is woven into every moment — advisory, projects, discipline, and transitions.</p>
+  </div>
+  <div class="sel-3">
+    <div class="sel-c"><div class="sel-ico">🔍</div><h3>Know Yourself</h3><p>Identity, self-awareness, and emotional intelligence — the foundation every skill is built on.</p><ul class="sel-ul"><li>High5 &amp; CliftonStrengths Assessment</li><li>Personality profiles (VIA, Holland Code)</li><li>Emotional intelligence baseline</li><li>Personal triggers &amp; patterns</li><li>Cultural identity affirmation</li><li>North Star vision development</li></ul></div>
+    <div class="sel-c"><div class="sel-ico">💪</div><h3>Soft Skills That Matter</h3><p>Employers rank communication and collaboration above GPA. We teach them explicitly and assess them daily.</p><ul class="sel-ul"><li>Active listening &amp; communication</li><li>Teamwork &amp; group accountability</li><li>Time management &amp; follow-through</li><li>Digital citizenship &amp; AI ethics</li><li>Public speaking &amp; presentation</li><li>Giving, receiving, and acting on feedback</li></ul></div>
+    <div class="sel-c"><div class="sel-ico">🕊️</div><h3>Conflict &amp; Resilience</h3><p>Conflict is inevitable. Collapse is not. Students learn to navigate disagreement and build resilience.</p><ul class="sel-ul"><li>Restorative circles for peer conflict</li><li>Conflict styles (Thomas-Kilmann)</li><li>De-escalation &amp; window of tolerance</li><li>Post-conflict repair process</li><li>Growth mindset through failure</li><li>Community norms &amp; accountability</li></ul></div>
+  </div>
+  <div class="sel-bot">
+    <div class="sel-chart"><h4>📊 SEL Growth — Pilot School Data</h4>
+      <div class="br brd"><div class="bl"><span>Self-awareness start</span><span>35%</span></div><div class="bt" style="background:rgba(255,255,255,.07)"><div class="bf bf-r" style="width:35%"></div></div></div>
+      <div class="br brd"><div class="bl"><span style="color:#4ADE80">Self-awareness end</span><span style="color:#4ADE80">89%</span></div><div class="bt" style="background:rgba(255,255,255,.07)"><div class="bf bf-g" style="width:89%"></div></div></div>
+      <div class="br brd"><div class="bl"><span>Conflict skills start</span><span>28%</span></div><div class="bt" style="background:rgba(255,255,255,.07)"><div class="bf bf-r" style="width:28%"></div></div></div>
+      <div class="br brd"><div class="bl"><span style="color:#4ADE80">Conflict skills end</span><span style="color:#4ADE80">87%</span></div><div class="bt" style="background:rgba(255,255,255,.07)"><div class="bf bf-g" style="width:87%"></div></div></div>
+      <div class="br brd"><div class="bl"><span>Soft skills employer-ready start</span><span>31%</span></div><div class="bt" style="background:rgba(255,255,255,.07)"><div class="bf bf-r" style="width:31%"></div></div></div>
+      <div class="br brd"><div class="bl"><span style="color:#4ADE80">Soft skills employer-ready end</span><span style="color:#4ADE80">84%</span></div><div class="bt" style="background:rgba(255,255,255,.07)"><div class="bf bf-g" style="width:84%"></div></div></div>
+    </div>
+    <div class="sel-res"><h4>🔗 SEL &amp; Assessment Resources</h4>
+      <a href="https://high5test.com/cliftonstrengths-free/" target="_blank" class="rlink">🔬<span><strong>High5 Strengths Test (Free)</strong>CliftonStrengths-aligned — for students &amp; teachers</span></a>
+      <a href="https://www.viacharacter.org/" target="_blank" class="rlink">🌟<span><strong>VIA Character Strengths (Free)</strong>24 character strengths widely used in schools</span></a>
+      <a href="https://casel.org/" target="_blank" class="rlink">📚<span><strong>CASEL SEL Framework</strong>Research-based standards &amp; implementation guides</span></a>
+      <a href="https://www.mentalhealthfirstaid.org/" target="_blank" class="rlink">🩺<span><strong>Mental Health First Aid</strong>National certification for all school staff</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ AI LEARNING ══ -->
+<section class="ai-learn" id="ai-learn">
+  <div class="wrap tc">
+    <div class="lbl lbl-gold">AI-Assisted Learning</div>
+    <h2 class="stitle stitle-w">How AI Personalizes Learning — &amp; Teachers Facilitate It</h2>
+    <p class="ssub ssub-w" style="margin:0 auto">AI handles content adaptation. Teachers handle relationship, purpose, and thinking.</p>
+  </div>
+  <div class="ai-grid">
+    <div>
+      <div class="ai-feats">
+        <div class="aif"><div class="afi">🎯</div><h4>Adaptive Curriculum</h4><p>AI adjusts content to each student's precise level daily</p></div>
+        <div class="aif"><div class="afi">📊</div><h4>Teacher Dashboard</h4><p>Overnight data: who struggled, who's ready, who needs a 1:1</p></div>
+        <div class="aif"><div class="afi">✍️</div><h4>AI Writing Coach</h4><p>Instant first-draft feedback. Teacher coaches thinking and voice</p></div>
+        <div class="aif"><div class="afi">🔍</div><h4>Research Partner</h4><p>Students learn to use AI critically — synthesize, defend thinking</p></div>
+        <div class="aif"><div class="afi">🌐</div><h4>Language Access (ELL)</h4><p>Real-time translation reduces barriers — equity in action</p></div>
+        <div class="aif"><div class="afi">♿</div><h4>Accessibility Tools</h4><p>Text-to-speech, visual supports, font adjustments — seamless</p></div>
+      </div>
+      <div class="fac-box"><h4>👨‍🏫 The Teacher as Facilitator — Not Replaced. Elevated.</h4><p>In the AI Age classroom, teachers don't lecture content — AI does that better. Teachers circulate, coach, question, and affirm. They ask "Why did you choose this approach?" not "What's the answer?" Class time is for human interaction and human thinking.</p></div>
+    </div>
+    <div class="ai-visual">
+      <h4>⚡ The Flip Classroom Flow</h4>
+      <div class="ai-flow">
+        <div class="ai-step"><div class="ai-sn">1</div><div class="ai-st"><strong>Home / Warm-Up: AI Delivers Content</strong><p>Video, adaptive practice, AI tutor at the student's precise level.</p></div></div>
+        <div class="ai-con"></div>
+        <div class="ai-step"><div class="ai-sn">2</div><div class="ai-st"><strong>Teacher Reviews: Overnight Insight Data</strong><p>"Three students don't get ratios. I'll pull those three first."</p></div></div>
+        <div class="ai-con"></div>
+        <div class="ai-step"><div class="ai-sn">3</div><div class="ai-st"><strong>Class Time: Human Application &amp; Coaching</strong><p>Students apply learning. Teacher coaches small groups. Structured chaos.</p></div></div>
+        <div class="ai-con"></div>
+        <div class="ai-step"><div class="ai-sn">4</div><div class="ai-st"><strong>Project Work: AI Assists, Humans Judge</strong><p>AI helps research and draft. Student must synthesize and defend thinking.</p></div></div>
+        <div class="ai-con"></div>
+        <div class="ai-step"><div class="ai-sn">5</div><div class="ai-st"><strong>Reflection: Metacognitive Close</strong><p>"What strategy did you use? Where did you get stuck?"</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ COLLEGE ══ -->
+<section class="college" id="college">
+  <div class="wrap">
+    <div class="lbl">College &amp; Career Guidance</div>
+    <h2 class="stitle">From Application Factory to Purpose Exploration</h2>
+    <p class="ssub">Coaching students toward purposeful decisions starting in 6th grade — so no student is left without a pathway.</p>
+  </div>
+  <div class="col-grid">
+    <div>
+      <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;text-transform:uppercase;letter-spacing:.5px;margin-bottom:1rem">📅 Grade-by-Grade Roadmap</h3>
+      <div class="col-steps">
+        <div class="col-step"><div class="cs-g">6–7</div><div class="cs-c"><h4>Identity &amp; Exploration</h4><p>North Star project, strengths assessments, 5+ career speaker visits</p></div></div>
+        <div class="col-step"><div class="cs-g">8th</div><div class="cs-c"><h4>Interest Deepening</h4><p>Informational interviews, job shadows, portfolio launch</p></div></div>
+        <div class="col-step"><div class="cs-g">9–10</div><div class="cs-c"><h4>Skill Building</h4><p>Community projects, internship exploration, financial literacy</p></div></div>
+        <div class="col-step"><div class="cs-g">11th</div><div class="cs-c"><h4>Pathway Clarity</h4><p>College vs. trade vs. military vs. entrepreneur decision matrix</p></div></div>
+        <div class="col-step"><div class="cs-g">12th</div><div class="cs-c"><h4>North Star Portfolio Defense</h4><p>Present to community panel, finalize pathway, transition prep</p></div></div>
+      </div>
+      <div class="col-res"><h4>🔗 College &amp; Career Resources</h4>
+        <a href="https://www.collegeboard.org/" target="_blank">📊 College Board — SAT, AP, College Planning</a>
+        <a href="https://studentaid.gov/" target="_blank">💰 Federal Student Aid — FAFSA &amp; Financial Aid</a>
+        <a href="https://www.apprenticeship.gov/" target="_blank">🏗️ Apprenticeship.gov — Trade Career Pathways</a>
+        <a href="https://bigfuture.collegeboard.org/" target="_blank">🎯 BigFuture — Career &amp; College Exploration</a>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;text-transform:uppercase;letter-spacing:.5px;margin-bottom:1rem">🛣️ Pathways We Show Every Student</h3>
+      <div class="path-grid">
+        <div class="pathway"><div class="pi">🎓</div><h4>4-Year College</h4><p>Chosen purposefully, not by default</p></div>
+        <div class="pathway"><div class="pi">🏗️</div><h4>Skilled Trades</h4><p>$80K+ careers, no student debt</p></div>
+        <div class="pathway"><div class="pi">💻</div><h4>Tech Pathways</h4><p>Bootcamps, AI careers, cyber</p></div>
+        <div class="pathway"><div class="pi">🏥</div><h4>Healthcare</h4><p>AI-resistant, high-impact work</p></div>
+        <div class="pathway"><div class="pi">🚀</div><h4>Entrepreneurship</h4><p>Incubators, freelancing</p></div>
+        <div class="pathway"><div class="pi">🌎</div><h4>Service &amp; Military</h4><p>All branches + GI Bill benefits</p></div>
+        <div class="pathway"><div class="pi">🎨</div><h4>Creative Industries</h4><p>Design, film — AI-resistant craft</p></div>
+        <div class="pathway"><div class="pi">🌱</div><h4>Community College</h4><p>Debt-free 2-year &amp; certificate</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ RESTORATIVE ══ -->
+<section class="restorative" id="restorative">
+  <div class="wrap">
+    <div class="lbl">Restorative Practice</div>
+    <h2 class="stitle">Circles, Not Suspension. Connection, Not Punishment.</h2>
+    <p class="ssub">When harm happens, we repair it. When conflict arises, we circle up.</p>
+  </div>
+  <div class="rest-grid">
+    <div>
+      <div class="circle-vis">
+        <div class="circle-ring"><div class="ctr"><div style="font-size:2.2rem">🔵</div><p>THE CIRCLE</p></div></div>
+        <div class="cpts">
+          <div class="cp"><div class="cp-ico">👋</div><div class="cp-txt"><strong>Community Circles</strong><p>Daily advisory &amp; celebration — belonging built every day</p></div></div>
+          <div class="cp"><div class="cp-ico">🤝</div><div class="cp-txt"><strong>Conflict Circles</strong><p>Both parties speak, listen, and repair — no winners, just healing</p></div></div>
+          <div class="cp"><div class="cp-ico">💔</div><div class="cp-txt"><strong>Harm Circles</strong><p>Accountability + healing for victim, offender, community</p></div></div>
+          <div class="cp"><div class="cp-ico">🔄</div><div class="cp-txt"><strong>Reintegration</strong><p>Students return after absence with warmth, never shame</p></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="norms">
+      <h3>📋 Co-Created Classroom Norms</h3>
+      <p style="font-size:.83rem;color:#777;margin-bottom:1.2rem;line-height:1.75">Rules imposed create compliance. Norms co-created build community.</p>
+      <div class="norm-list">
+        <div class="norm"><div class="norm-ico">👂</div><p>We listen to understand, not just to respond</p></div>
+        <div class="norm"><div class="norm-ico">🔒</div><p>What's shared in circle, stays in circle</p></div>
+        <div class="norm"><div class="norm-ico">💬</div><p>We speak our truth with respect, even when it's hard</p></div>
+        <div class="norm"><div class="norm-ico">✋</div><p>We ask for help — that is strength, not weakness</p></div>
+        <div class="norm"><div class="norm-ico">🔧</div><p>We repair, not just apologize — actions follow words</p></div>
+        <div class="norm"><div class="norm-ico">🙌</div><p>We celebrate each other — your wins are our wins</p></div>
+      </div>
+      <div class="ff"><h4>⚖️ Firm &amp; Friendly — Our Philosophy</h4><p>High expectations + high warmth. Students know exactly where the line is. They know that crossing it brings a caring conversation — not a suspension. The goal is never punishment. It is always growth.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROGRAMS ══ -->
+<section class="programs" id="programs">
+  <div class="wrap tc">
+    <div class="lbl">Professional Learning</div>
+    <h2 class="stitle">Training Programs for Educators</h2>
+    <p class="ssub">CTLE-approved for New York State. From 1-day certifications to multi-year school transformation.</p>
+  </div>
+  <div class="prog-grid">
+    <div class="prog"><div class="prog-n">1</div><h3>Five-Pillar Foundations Institute</h3><p>The complete transformation. 3 weeks covering all five pillars — relational mastery, cognitive coaching, purpose architecture, SEL, and equity. Includes Mental Health First Aid and Restorative Practice certifications.</p><div class="pmeta"><div class="pm"><strong>Duration</strong><span>3 weeks · 90 hrs</span></div><div class="pm"><strong>Format</strong><span>In-person intensive</span></div><div class="pm"><strong>Audience</strong><span>All teachers &amp; leaders</span></div><div class="pm"><strong>NY CTLE</strong><span>90 hrs approved</span></div></div><a href="#contact" class="btn btn-lime">Learn More →</a></div>
+    <div class="prog"><div class="prog-n">2</div><h3>AI Fluency &amp; Flip Classroom Bootcamp</h3><p>Master AI tools for personalized learning, design AI-resistant projects, build flip classroom systems, and teach students ethical AI use. Practical — applicable the following Monday.</p><div class="pmeta"><div class="pm"><strong>Duration</strong><span>3 days · 24 hrs</span></div><div class="pm"><strong>Format</strong><span>In-person or virtual</span></div><div class="pm"><strong>Audience</strong><span>Teachers, coaches, admin</span></div><div class="pm"><strong>NY CTLE</strong><span>24 hrs approved</span></div></div><a href="#contact" class="btn btn-lime">Learn More →</a></div>
+    <div class="prog"><div class="prog-n">3</div><h3>Restorative Practice Certification</h3><p>Facilitate community circles, conflict resolution, harm circles, and student reintegration. Reduce suspensions while building a culture where every student belongs and repair is real.</p><div class="pmeta"><div class="pm"><strong>Duration</strong><span>5 days · 40 hrs</span></div><div class="pm"><strong>Format</strong><span>In-person intensive</span></div><div class="pm"><strong>Audience</strong><span>All school staff</span></div><div class="pm"><strong>NY CTLE</strong><span>40 hrs approved</span></div></div><a href="#contact" class="btn btn-lime">Learn More →</a></div>
+    <div class="prog"><div class="prog-n">4</div><h3>3-Year School Transformation Partnership</h3><p>Complete model: Summer Institute, monthly PD, coaching cycles, equity audit, SEL curriculum, and college guidance redesign. Sustainable change that pays for itself through retention savings.</p><div class="pmeta"><div class="pm"><strong>Duration</strong><span>3-year model</span></div><div class="pm"><strong>Format</strong><span>On-site + virtual</span></div><div class="pm"><strong>Audience</strong><span>Whole staff, tailored</span></div><div class="pm"><strong>NY CTLE</strong><span>175+ hrs Year 1</span></div></div><a href="#contact" class="btn btn-lime">Learn More →</a></div>
+  </div>
+</section>
+
+<!-- ══ RESULTS ══ -->
+<section class="results" id="results">
+  <div class="wrap tc">
+    <div class="lbl lbl-gold">Pilot School Results</div>
+    <h2 class="stitle stitle-w">Evidence from the Field</h2>
+    <p class="ssub ssub-w" style="margin:0 auto">400 students · 30 teachers · Urban charter network · 2022–2024</p>
+  </div>
+  <div class="res-4">
+    <div class="result"><div class="big">96%</div><div class="rl">Daily Attendance</div><div class="rd">Up from 87% baseline</div></div>
+    <div class="result"><div class="big">90%</div><div class="rl">Teacher Retention</div><div class="rd">vs. 50% national avg</div></div>
+    <div class="result"><div class="big">85%</div><div class="rl">Students w/ Trusted Adult</div><div class="rd">Up from 45% baseline</div></div>
+    <div class="result"><div class="big">58%</div><div class="rl">Suspension Reduction</div><div class="rd">Restorative discipline</div></div>
+  </div>
+  <div class="ba-2">
+    <div class="ba ba-b"><h4>❌ Before: What We Inherited</h4><ul><li>87% attendance — below state minimum funding threshold</li><li>52% teacher turnover draining institutional knowledge</li><li>45% of students had zero trusted adult in school</li><li>0% of teachers had AI or trauma-informed training</li><li>Students asked daily: "Why does this even matter?"</li><li>Suspensions disproportionately hitting Black &amp; Latino students</li></ul></div>
+    <div class="ba ba-a"><h4>✅ After: What We Built Together</h4><ul><li>96% daily attendance — students genuinely want to come</li><li>90% teacher retention — people stay because it's meaningful</li><li>85% of students have a trusted, consistent adult advocate</li><li>100% of teachers AI-fluent and trauma-informed</li><li>Students articulate their North Star and a concrete pathway</li><li>Restorative discipline replaced suspension — relationships repaired</li></ul></div>
+  </div>
+</section>
+
+<!-- ══ CTLE ══ -->
+<section class="ctle" id="ctle">
+  <div class="wrap tc">
+    <div class="lbl">New York CTLE Compliance</div>
+    <h2 class="stitle">176 Hours in Year 1 — All Mandatory Categories Met</h2>
+    <p class="ssub">Exceeds the 100-hour / 5-year NYS requirement while transforming teaching for the AI Age</p>
+  </div>
+  <div class="ctle-4">
+    <div class="ctle-b"><div class="ck">✓</div><h4>176 CTLE Hours Year 1</h4><p>Exceeds 5-year requirement in one year</p></div>
+    <div class="ctle-b"><div class="ck">✓</div><h4>DASA Annual Compliance</h4><p>6-hour mandatory DASA embedded</p></div>
+    <div class="ctle-b"><div class="ck">✓</div><h4>All Mandatory Categories</h4><p>Violence Prevention · SWD · ELL · Tech</p></div>
+    <div class="ctle-b"><div class="ck">✓</div><h4>NYSED-Approved Provider</h4><p>Auto TEACH upload — no extra paperwork</p></div>
+  </div>
+  <div class="ct"><table>
+    <thead><tr><th>CTLE Category</th><th>Pillar</th><th>Hours</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Content Knowledge</td><td>Pillar 2: Cognitive Coaching</td><td>35 hrs</td><td><span class="ok">✓ Meets</span></td></tr>
+      <tr><td>Pedagogy</td><td>All Five Pillars</td><td>60 hrs</td><td><span class="ok">✓ Exceeds</span></td></tr>
+      <tr><td>Students with Disabilities</td><td>Pillars 1 + 5</td><td>15 hrs</td><td><span class="ok">✓ Meets</span></td></tr>
+      <tr><td>English Language Learners</td><td>Pillars 1 + 5</td><td>10 hrs</td><td><span class="ok">✓ Meets</span></td></tr>
+      <tr><td>School Violence Prevention</td><td>Pillar 1: Relational</td><td>15 hrs</td><td><span class="ok">✓ Meets</span></td></tr>
+      <tr><td>DASA (Mandatory Annual)</td><td>Pillars 1 + 5</td><td>6 hrs</td><td><span class="ok">✓ Mandatory Met</span></td></tr>
+      <tr><td>Technology / AI</td><td>Pillar 2: Cognitive</td><td>15 hrs</td><td><span class="ok">✓ Exceeds</span></td></tr>
+      <tr><td>College &amp; Career Readiness</td><td>Pillar 3: Purpose</td><td>20 hrs</td><td><span class="ok">✓ Exceeds</span></td></tr>
+      <tr><td><strong>TOTAL YEAR 1</strong></td><td><strong>All Five Pillars</strong></td><td><strong>176 hrs</strong></td><td><span class="ok">✓ 176% of Requirement</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ══ TESTI ══ -->
+<section class="testi">
+  <div class="wrap tc">
+    <div class="lbl">Voices from the Field</div>
+    <h2 class="stitle">What Educators &amp; Leaders Are Saying</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="tcard"><p>"Our attendance went from 87% to 96% in one year. Students come because they belong. New Age Talent isn't just PD — it's a complete reimagining of what teaching means for urban youth."</p><div class="ta">Maria Gonzalez</div><div class="tr">Principal, Bronx Charter Network</div></div>
+    <div class="tcard"><p>"I was ready to quit after 7 years of burnout. This model reminded me why I started — and gave me real tools I use every single day. My students know I care, and that changes everything."</p><div class="ta">James Chen</div><div class="tr">8th Grade Teacher, 7 Years Experience</div></div>
+    <div class="tcard"><p>"We cut teacher turnover from 48% to 12%. $240K saved annually. But the real win? Every student now has a trusted adult and a pathway they can actually see and believe in."</p><div class="ta">Dr. Aisha Patel</div><div class="tr">Superintendent, 15,000 Students</div></div>
+    <div class="tcard"><p>"Our counselors now do purpose coaching, not just college apps. Students of color who were invisible before now have a voice, a vision, and adults who fiercely advocate for them."</p><div class="ta">Keisha Williams</div><div class="tr">Director of College Guidance</div></div>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<section class="cta-sec" id="contact">
+  <div class="cta-glow"></div>
+  <div class="cta-inner">
+
+    <!-- LARGE HERO LOGO -->
+    <div class="cta-logo-wrap">
+      <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M36 4L68 36L36 68L4 36Z" stroke="#C8FF00" stroke-width="1.5" fill="none" opacity=".25"/>
+        <path d="M36 16L56 36L36 56L16 36Z" fill="rgba(200,255,0,0.07)" stroke="#C8FF00" stroke-width="1.2"/>
+        <!-- 4-point star -->
+        <path d="M36 27 L38 33 L44 36 L38 39 L36 45 L34 39 L28 36 L34 33 Z" fill="#C8FF00"/>
+        <!-- corner golds -->
+        <circle cx="36" cy="16" r="3.5" fill="#FFC53D"/>
+        <circle cx="56" cy="36" r="3.5" fill="#FFC53D"/>
+        <circle cx="36" cy="56" r="3.5" fill="#FFC53D"/>
+        <circle cx="16" cy="36" r="3.5" fill="#FFC53D"/>
+        <line x1="36" y1="30" x2="36" y2="19.5" stroke="#C8FF00" stroke-width="1.5" opacity=".5"/>
+        <line x1="42" y1="36" x2="52.5" y2="36" stroke="#C8FF00" stroke-width="1.5" opacity=".5"/>
+        <line x1="36" y1="42" x2="36" y2="52.5" stroke="#C8FF00" stroke-width="1.5" opacity=".5"/>
+        <line x1="30" y1="36" x2="19.5" y2="36" stroke="#C8FF00" stroke-width="1.5" opacity=".5"/>
+      </svg>
+      <div class="cta-logo-words">
+        <div class="cw-top"><span class="lime">NEW</span> AGE</div>
+        <div class="cw-mid">TALENT</div>
+        <div class="cw-bot">AI AGE TALENT DEVELOPMENT · newagetalent.org</div>
+      </div>
+    </div>
+
+    <div class="domain-pill">newagetalent.org</div>
+    <h2>Ready to Build <span>New Age Talent</span>?</h2>
+    <p>Five pillars. One purpose. Every student seen, challenged, and equipped for an AI Age future — especially those pushed aside the longest.</p>
+    <div class="steps-row">
+      <div class="step-b"><div class="sn">01</div><p>Free 60-min consultation</p></div>
+      <div class="step-b"><div class="sn">02</div><p>Co-design your training plan</p></div>
+      <div class="step-b"><div class="sn">03</div><p>World-class training delivered</p></div>
+      <div class="step-b"><div class="sn">04</div><p>Ongoing coaching &amp; support</p></div>
+    </div>
+    <div class="cta-btns">
+      <a href="mailto:info@newagetalent.org" class="btn btn-lime">Schedule Free Consultation</a>
+      <a href="#programs" class="btn btn-ghost">View All Programs</a>
+    </div>
+    <div class="cta-contact">📞 (555) 123-4567 &nbsp;·&nbsp; <a href="mailto:info@newagetalent.org">info@newagetalent.org</a> &nbsp;·&nbsp; <a href="https://newagetalent.org">newagetalent.org</a></div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="foot-wrap">
+    <div class="foot-brand">
+      <svg width="160" height="36" viewBox="0 0 160 36" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:.8rem">
+        <path d="M18 2L34 18L18 34L2 18Z" stroke="#C8FF00" stroke-width="1.2" fill="none" opacity=".28"/>
+        <path d="M18 9L27 18L18 27L9 18Z" fill="rgba(200,255,0,0.06)" stroke="#C8FF00" stroke-width=".9"/>
+        <path d="M18 13.5 L19.2 16.8 L22.5 18 L19.2 19.2 L18 22.5 L16.8 19.2 L13.5 18 L16.8 16.8 Z" fill="#C8FF00"/>
+        <circle cx="18" cy="9" r="1.8" fill="#FFC53D"/>
+        <circle cx="27" cy="18" r="1.8" fill="#FFC53D"/>
+        <circle cx="18" cy="27" r="1.8" fill="#FFC53D"/>
+        <circle cx="9" cy="18" r="1.8" fill="#FFC53D"/>
+        <text x="42" y="13" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="10" fill="#FFFFFF" letter-spacing="4">NEW AGE</text>
+        <text x="42" y="27" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="16" fill="#C8FF00" letter-spacing="2">TALENT</text>
+      </svg>
+      <p>Building teachers for the AI Age — where every student, especially those the system has failed, gets the teacher and the future they deserve.</p>
+      <a href="mailto:info@newagetalent.org">✉️ info@newagetalent.org</a>
+      <a href="tel:5551234567">📞 (555) 123-4567</a>
+      <a href="https://newagetalent.org">🌐 newagetalent.org</a>
+    </div>
+    <div class="fcol"><h4>The Model</h4><ul>
+      <li><a href="#pillars">Five Pillars</a></li>
+      <li><a href="#schoolday">School Day</a></li>
+      <li><a href="#classroom">Classroom Design</a></li>
+      <li><a href="#assessment">Diagnostics</a></li>
+      <li><a href="#equity">Equity &amp; Inclusion</a></li>
+      <li><a href="#results">Results &amp; Data</a></li>
+    </ul></div>
+    <div class="fcol"><h4>Programs</h4><ul>
+      <li><a href="#programs">Foundations Institute</a></li>
+      <li><a href="#programs">AI Fluency Bootcamp</a></li>
+      <li><a href="#programs">Restorative Practice</a></li>
+      <li><a href="#programs">3-Year Partnership</a></li>
+      <li><a href="#ctle">CTLE Compliance (NY)</a></li>
+    </ul></div>
+    <div class="fcol"><h4>Free Resources</h4><ul>
+      <li><a href="https://high5test.com/cliftonstrengths-free/" target="_blank">High5 Strengths Test</a></li>
+      <li><a href="https://www.viacharacter.org/" target="_blank">VIA Character Strengths</a></li>
+      <li><a href="https://casel.org/" target="_blank">CASEL SEL Framework</a></li>
+      <li><a href="https://www.mentalhealthfirstaid.org/" target="_blank">Mental Health First Aid</a></li>
+      <li><a href="https://studentaid.gov/" target="_blank">Federal Student Aid</a></li>
+      <li><a href="https://www.apprenticeship.gov/" target="_blank">Apprenticeship Pathways</a></li>
+    </ul></div>
+  </div>
+  <div class="foot-bottom"><p>© 2026 <span>New Age Talent</span> · newagetalent.org · NYSED CTLE Approved Provider · Built for every student — especially the ones who need it most</p></div>
+</footer>
+
+</body>
+</html>
